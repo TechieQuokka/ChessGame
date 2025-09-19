@@ -1,0 +1,144 @@
+/* components/Board/ChessBoard.css */
+.chessboard-container {
+  position: relative;
+  display: inline-block;
+  margin: 0px;
+  max-width: none; /* 크기 제한 완전 제거 */
+  width: 100%;
+}
+
+.chessboard {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  aspect-ratio: 1; /* 정사각형 비율 유지 */
+  width: 100%;
+  max-width: min(95vw, 80vh); /* 가로 95% 또는 세로 80% 중 작은 값 */
+  border: 4px solid #8b4513;
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+  background-color: #ddd;
+}
+
+.file-labels {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  margin-top: 8px;
+  padding-left: 4px;
+  width: 100%;
+  max-width: min(95vw, 80vh);
+}
+
+.file-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: clamp(12px, 2vmin, 18px);
+  color: #8b4513;
+  height: 30px;
+}
+
+.rank-labels {
+  position: absolute;
+  left: -35px;
+  top: 4px;
+  display: grid;
+  grid-template-rows: repeat(8, 1fr);
+  height: 100%;
+  max-height: min(95vw, 80vh);
+}
+
+.rank-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: clamp(12px, 2vmin, 18px);
+  color: #8b4513;
+  width: 30px;
+}
+
+/* 흑 진영 관점일 때 라벨 순서 반전 */
+.chessboard[data-orientation="black"] + .file-labels {
+  grid-template-columns: repeat(8, 60px);
+}
+
+/* 보드 애니메이션 */
+.chessboard {
+  transition: transform 0.3s ease;
+}
+
+.chessboard:hover {
+  transform: scale(1.02);
+}
+
+/* 반응형 디자인 */
+@media (max-width: 1024px) {
+  .chessboard-container {
+    max-width: 100vmin;
+  }
+
+  .chessboard {
+    max-width: min(90vh, 700px);
+    min-width: 450px;
+  }
+
+  .file-labels {
+    max-width: min(90vh, 700px);
+    min-width: 450px;
+  }
+
+  .rank-labels {
+    max-height: min(90vh, 700px);
+    min-height: 450px;
+  }
+}
+
+@media (max-width: 768px) {
+  .chessboard-container {
+    margin: 15px;
+    max-width: 100vmin;
+  }
+
+  .chessboard {
+    max-width: min(70vh, 90vw);
+  }
+
+  .file-labels {
+    max-width: min(70vh, 90vw);
+  }
+
+  .rank-labels {
+    max-height: min(70vh, 90vw);
+    left: -30px;
+  }
+
+  .rank-label {
+    width: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chessboard-container {
+    margin: 10px;
+  }
+
+  .chessboard {
+    max-width: min(65vh, 95vw);
+    border: 3px solid #8b4513;
+  }
+
+  .file-labels {
+    max-width: min(65vh, 95vw);
+  }
+
+  .rank-labels {
+    max-height: min(65vh, 95vw);
+    left: -25px;
+  }
+
+  .rank-label {
+    width: 20px;
+  }
+}

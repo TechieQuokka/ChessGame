@@ -1,0 +1,153 @@
+/* components/Game/GameInfo.css */
+.game-info {
+  background: #f8f9fa;
+  border: 2px solid #dee2e6;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 20px;
+  min-width: 250px;
+  font-family: 'Arial', sans-serif;
+}
+
+.game-status {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.status-text {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0;
+  padding: 10px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.status-text.playing {
+  background-color: #e7f3ff;
+  color: #0066cc;
+}
+
+.status-text.check {
+  background-color: #fff3cd;
+  color: #856404;
+  animation: pulse 1s infinite;
+}
+
+.status-text.game-over {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.game-stats {
+  border-top: 1px solid #dee2e6;
+  border-bottom: 1px solid #dee2e6;
+  padding: 15px 0;
+  margin: 15px 0;
+}
+
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 8px 0;
+}
+
+.stat-label {
+  font-weight: 600;
+  color: #495057;
+}
+
+.stat-value {
+  font-weight: bold;
+  color: #212529;
+  font-size: 16px;
+}
+
+.captured-section {
+  margin-top: 20px;
+}
+
+.captured-pieces {
+  margin-bottom: 15px;
+}
+
+.captured-pieces h4 {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  color: #6c757d;
+  font-weight: 600;
+}
+
+.pieces-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.captured-piece {
+  font-size: 20px;
+  margin: 2px;
+  padding: 2px 4px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.captured-piece.piece--w {
+  color: #ffffff;
+  background: #333;
+  text-shadow: none;
+}
+
+.captured-piece.piece--b {
+  color: #333333;
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+}
+
+.game-over-info {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f8d7da;
+  border: 1px solid #f5c6cb;
+  border-radius: 5px;
+  text-align: center;
+}
+
+.game-over-info h3 {
+  margin: 0 0 10px 0;
+  color: #721c24;
+  font-size: 18px;
+}
+
+.game-over-info p {
+  margin: 0;
+  color: #721c24;
+  font-size: 14px;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .game-info {
+    margin: 10px;
+    min-width: 200px;
+    padding: 15px;
+  }
+
+  .status-text {
+    font-size: 20px;
+  }
+
+  .captured-piece {
+    font-size: 16px;
+  }
+}

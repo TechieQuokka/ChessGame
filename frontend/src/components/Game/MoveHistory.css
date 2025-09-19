@@ -1,0 +1,205 @@
+/* components/Game/MoveHistory.css */
+.move-history {
+  background: #f8f9fa;
+  border: 2px solid #dee2e6;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 20px;
+  min-width: 300px;
+  max-width: 400px;
+  max-height: min(500px, 60vh);
+  font-family: 'Arial', sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+.move-history h3 {
+  margin: 0 0 20px 0;
+  color: #495057;
+  font-size: 20px;
+  text-align: center;
+  border-bottom: 2px solid #dee2e6;
+  padding-bottom: 10px;
+}
+
+.no-moves {
+  text-align: center;
+  color: #6c757d;
+  font-style: italic;
+  padding: 20px;
+}
+
+.moves-container {
+  max-height: min(300px, 40vh);
+  overflow-y: auto;
+  border: 1px solid #dee2e6;
+  border-radius: 5px;
+  background: white;
+  flex: 1;
+  min-height: 0;
+}
+
+.moves-header {
+  display: grid;
+  grid-template-columns: 60px 1fr 1fr;
+  gap: 10px;
+  padding: 10px 15px;
+  background: #e9ecef;
+  border-bottom: 1px solid #dee2e6;
+  font-weight: bold;
+  font-size: 14px;
+  color: #495057;
+  position: sticky;
+  top: 0;
+}
+
+.moves-list {
+  padding: 0;
+}
+
+.move-pair {
+  display: grid;
+  grid-template-columns: 60px 1fr 1fr;
+  gap: 10px;
+  padding: 8px 15px;
+  border-bottom: 1px solid #f1f3f4;
+  transition: background-color 0.2s ease;
+}
+
+.move-pair:hover {
+  background-color: #f8f9fa;
+}
+
+.move-pair:last-child {
+  border-bottom: none;
+}
+
+.move-number {
+  font-weight: bold;
+  color: #495057;
+  text-align: center;
+}
+
+.move {
+  padding: 4px 8px;
+  border-radius: 3px;
+  font-family: 'Courier New', monospace;
+  font-weight: 500;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.move.clickable {
+  cursor: pointer;
+}
+
+.move.clickable:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.white-move {
+  background-color: #ffffff;
+  border: 1px solid #dee2e6;
+  color: #212529;
+}
+
+.black-move {
+  background-color: #343a40;
+  color: #ffffff;
+  border: 1px solid #495057;
+}
+
+.move.current {
+  outline: 2px solid #007bff;
+  outline-offset: 1px;
+  font-weight: bold;
+}
+
+.move.empty {
+  background: transparent;
+  border: 1px dashed #dee2e6;
+  color: #6c757d;
+  cursor: default;
+}
+
+.move.empty:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.history-info {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #dee2e6;
+  text-align: center;
+}
+
+.total-moves {
+  margin: 0;
+  font-size: 14px;
+  color: #6c757d;
+  font-weight: 500;
+}
+
+/* 스크롤바 스타일 */
+.moves-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.moves-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.moves-container::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.moves-container::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .move-history {
+    margin: 10px;
+    min-width: 250px;
+    padding: 15px;
+  }
+
+  .moves-container {
+    max-height: min(200px, 30vh);
+  }
+
+  .moves-header,
+  .move-pair {
+    grid-template-columns: 50px 1fr 1fr;
+    gap: 8px;
+    padding: 6px 10px;
+  }
+
+  .move {
+    padding: 3px 6px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .move-history {
+    min-width: 200px;
+  }
+
+  .moves-header,
+  .move-pair {
+    grid-template-columns: 40px 1fr 1fr;
+    gap: 5px;
+    padding: 5px 8px;
+  }
+
+  .move {
+    padding: 2px 4px;
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,146 @@
+/* components/Game/GameControls.css */
+.game-controls {
+  background: #f8f9fa;
+  border: 2px solid #dee2e6;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 20px;
+  min-width: 250px;
+  font-family: 'Arial', sans-serif;
+}
+
+.game-controls h3 {
+  margin: 0 0 20px 0;
+  color: #495057;
+  font-size: 20px;
+  text-align: center;
+  border-bottom: 2px solid #dee2e6;
+  padding-bottom: 10px;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.control-button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.control-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.control-button:active {
+  transform: translateY(0);
+}
+
+.control-button.primary {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  color: white;
+}
+
+.control-button.primary:hover {
+  background: linear-gradient(135deg, #0056b3, #004085);
+}
+
+.control-button.secondary {
+  background: linear-gradient(135deg, #6c757d, #495057);
+  color: white;
+}
+
+.control-button.secondary:hover {
+  background: linear-gradient(135deg, #495057, #343a40);
+}
+
+.control-button.disabled {
+  background: #e9ecef;
+  color: #6c757d;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.game-over-message {
+  background: #d1ecf1;
+  border: 1px solid #b8daff;
+  border-radius: 5px;
+  padding: 15px;
+  margin: 15px 0;
+  text-align: center;
+}
+
+.game-over-message p {
+  margin: 5px 0;
+  color: #0c5460;
+  font-weight: 500;
+}
+
+.help-section {
+  border-top: 1px solid #dee2e6;
+  padding-top: 15px;
+  margin-top: 20px;
+}
+
+.help-section h4 {
+  margin: 0 0 10px 0;
+  color: #495057;
+  font-size: 16px;
+}
+
+.help-list {
+  margin: 0;
+  padding-left: 20px;
+  color: #6c757d;
+}
+
+.help-list li {
+  margin: 6px 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .game-controls {
+    margin: 10px;
+    min-width: 200px;
+    padding: 15px;
+  }
+
+  .control-button {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  .controls-grid {
+    gap: 10px;
+  }
+
+  .help-list li {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .controls-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .control-button {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}

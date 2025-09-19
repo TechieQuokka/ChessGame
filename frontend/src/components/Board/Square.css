@@ -1,0 +1,78 @@
+/* components/Board/Square.css */
+.square {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s ease;
+}
+
+.square--light {
+  background-color: #f0d9b5;
+}
+
+.square--dark {
+  background-color: #b58863;
+}
+
+.square:hover {
+  filter: brightness(1.1);
+}
+
+.square--selected {
+  background-color: #ffff99 !important;
+  box-shadow: inset 0 0 10px rgba(255, 255, 0, 0.8);
+}
+
+.square--valid-move {
+  background-color: #90ee90 !important;
+}
+
+.square--last-move {
+  background-color: #ffe135 !important;
+}
+
+.square--check {
+  background-color: #ff6b6b !important;
+  animation: check-pulse 1s infinite;
+}
+
+@keyframes check-pulse {
+  0%, 100% {
+    background-color: #ff6b6b;
+  }
+  50% {
+    background-color: #ff8e8e;
+  }
+}
+
+.move-indicator {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.3);
+  position: absolute;
+}
+
+.coordinate-label {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  font-size: 10px;
+  font-weight: bold;
+  color: rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+.square--light .coordinate-label {
+  color: #8b4513;
+}
+
+.square--dark .coordinate-label {
+  color: #f0d9b5;
+}
